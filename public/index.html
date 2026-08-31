@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8"> 
+  <link href="styles/media.css" rel="stylesheet" type="text/css" id="media">
+  <link href="styles/light.css" rel="stylesheet" type="text/css" id="theme">
+  <title>Object distance detector</title>
+  <script defer src="scripts/jquery.js"></script>
+  <script defer src="../node_modules/highcharts/highstock.js"></script>
+  <script defer src="../node_modules/highcharts/modules/exporting.js"></script>
+  <script defer src="../node_modules/highcharts/modules/export-data.js"></script>
+  <script defer src="js/Chart.min.js"></script>
+  <script defer src="scripts/main.js"></script>
+</head>
+<body>
+    
+<div class="page" id="page" title="english">
+    <div id="head_bar">
+        <p id="headbar_title" onclick="openSite('kelm')">KELM - Department of Electrical Measurements</p>
+    </div>
+    <div id="head_bar2">
+        <table id="headbar2_language">
+            <tr>
+                <td id="english"><p onclick="changeToEnglish()">English (US)</p></td>
+                <td style="text-align: center;"> / </td>
+                <td id="serbian"><p onclick="changeToSerbian()">Srpski (SRB)</p></td>
+            </tr>
+        </table>
+    </div>
+    <br><br><br>
+    <div class="header1">
+        <img src="kelm.png" id="logo" class="logo" alt="Logo">
+        <p class="head_title" id="head_title">Web based measurement-acquisition service</p>
+    </div>
+    <div class="header2">
+        <img src="styles/night.jpg" class="night" id="night" onclick="changetheme()" alt="Dark mode">
+    </div>
+    <div class="data">
+        <div class="graph">
+            <p id="measuretext">Measurment timeline</p>
+              <div id="myChart" title="Measurment timeline"></div>            
+              <div id="myChart2" title="Indicators">
+                <p style="font-size: 20px;" id="indicators">Indicators</p>
+                <table>
+                    <tr>
+                        <td id="toohigh">Distance too high (over 80 cm):</td>
+                        <td><div id="high_red"></div></td>
+                    </tr>
+                    <tr>
+                        <td id="toolow">Distance too low (below 20 cm):</td>
+                        <td><div id="low_red" onload="getLow()"></div></td>
+                    </tr>
+                    <tr>
+                        <td id="normal">Distance normal (between 20 and 80 cm):</td>
+                        <td><div id="normal_green"></div></td>
+                    </tr>
+                </table>
+              </div>
+        </div>
+        <div class="stats">
+            <p id="datatext">Data log</p>
+            <textarea title="Data log" class="datalog" id="datalog" readonly></textarea>
+            
+        </div>
+        <div class="controls">
+            <p id="controlstext">Controls</p>
+            <input min=0.5 value="5.5" max=10 step="0.5" type="range" title="Sample" class="txtSample" id="txtSample" list="tickmarks" oninput="this.nextElementSibling.value = this.value" onchange="showSample()"><br>
+            <p id="sampout">Time span:</p>
+            <datalist id="tickmarks">
+                <option value="0.5" label="0.5"></option>
+                <option value="1"></option>
+                <option value="1.5"></option>
+                <option value="2"></option>
+                <option value="2.5"></option>
+                <option value="3"></option>
+                <option value="3.5"></option>
+                <option value="4"></option>
+                <option value="4.5"></option>
+                <option value="5"></option>
+                <option value="5.5"></option>
+                <option value="6"></option>
+                <option value="6.5"></option>
+                <option value="7"></option>
+                <option value="7.5"></option>
+                <option value="8"></option>
+                <option value="8.5"></option>
+                <option value="9"></option>
+                <option value="9.5"></option>
+                <option value="10" label="10"></option>
+            </datalist>
+            <input  min=500 max=2000 step="100" type="range" title="Acquisition rate" class="txtAcquisition" id="txtAcquisition" list="tickmarks2" onchange="showRate()"><br>
+            <p id="acquireout">Acquisition rate:</p>
+            <datalist id="tickmarks2">
+                <option value="500" label="500"></option>
+                <option value="600"></option>
+                <option value="700"></option>
+                <option value="800"></option>
+                <option value="900"></option>
+                <option value="1000"></option>
+                <option value="1100"></option>
+                <option value="1200"></option>
+                <option value="1300"></option>
+                <option value="1400"></option>
+                <option value="1500"></option>
+                <option value="1600"></option>
+                <option value="1700"></option>
+                <option value="1800"></option>
+                <option value="1900"></option>
+                <option value="2000" label="2000"></option>
+            </datalist><br><br>
+            <button class="btn" id="applyRate" onclick="apply()" type="button">Apply changes</button><br><br>
+            <button class="btn" id="copyData" onclick="saveTextAsFile(datalog.value,'data_log.txt')">Download datalog</button>
+
+        </div>
+        <div class="text_stat" title="Data statistics">
+            <p style="font-size: 20px;" id="stattext">Data statistics</p><br>
+            <table>
+                <tr>
+                    <td><p id="minvalue">Minimum value (cm):</p></td>
+                    <td><p id="stdvalue">Standard deviation (cm):</p></td>
+                </tr>
+                <tr>
+                    <td><p id="maxvalue">Maximum value (cm):</p></td>
+                    <td><p id="numvalue">Number of measurements:</p></td>
+                </tr>
+                <tr>
+                    <td><p id="avgvalue">Average value (cm):</p></td>
+                    <td></td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+    <div id="footer">
+        <p id="footer_title" onclick="openSite('ftn')">Faculty of Technical Science, University of Novi Sad</p>
+    </div>
+            
+</div>
+</body>
+
+</html>

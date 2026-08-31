@@ -1,0 +1,80 @@
+@media only screen and (max-width: 1000px) {
+    .graph {
+        width: 90% !important;
+        left: 5% !important;
+        right: 7% !important;
+
+    }
+
+    .page {
+        height: 1850px !important;
+        right: 5% !important;
+    }
+    body{
+        background-size:1920px 1900px !important;
+    }
+
+    .stats {
+      position: inherit;
+      top:750px;
+      width: 40% !important;
+      left: 5% !important;
+    }
+    .data {
+        height: 1600px !important;
+    }
+
+    #myChart2 {
+        top:400px !important;
+        width: 95% !important;
+        padding-right: 5% !important;
+        height: 300px !important;
+    }
+
+    #myChart {
+        width: 95% !important;
+        padding-right: 5% !important;
+        height: 300px !important;
+    }
+
+    .controls {
+        left: 60% !important;
+        top:750px;
+        width: 45% !important;
+        right: 7% !important;
+        height: 300px;
+    }
+
+    .btn {
+        width: 60%;
+    }
+
+    .text_stat {
+        top: 1200px !important;
+        width: 88% !important;
+        left: 5% !important;
+        right: 7% !important; 
+    }
+
+    .head_title {
+        left:25% !important;
+        font-size: 22px !important;
+    }
+
+    .logo {
+        left:7% !important;
+    }
+
+    .svg{
+        width: 2000px !important;
+        height: 2600px !important;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+
+    #footer{
+        top:1800px !important;
+    }
+  }
